@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit File | <%= filename %></title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="min-h-screen bg-gradient-to-br from-[#232526] via-[#383838] to-[#485563] font-sans flex items-center justify-center">
+    <div class="w-full max-w-xl bg-white/10 border border-white/20 rounded-3xl shadow-2xl px-8 py-12 backdrop-blur-md flex flex-col items-center relative">
+      <!-- Header and Back Link -->
+      <a
+        href="/"
+        class="absolute top-6 left-8 text-yellow-400 hover:text-yellow-200 text-base font-semibold inline-flex items-center gap-2 transition"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 -ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+        Home
+      </a>
+      <h1 class="text-white text-3xl font-extrabold tracking-tight mb-6 drop-shadow">Edit File Name</h1>
+      
+      <!-- Form Panel -->
+      <form action="/edit" method="post" class="w-full flex flex-col gap-6">
+        <div>
+          <label for="previous" class="text-zinc-200 font-semibold text-sm mb-2 block">Current Name</label>
+          <input
+            id="previous"
+            name="previous"
+            type="text"
+            class="block w-full rounded-xl px-6 py-3 bg-white/10 border border-yellow-400/40 placeholder-zinc-400 text-yellow-200 font-bold shadow-inner focus:outline-none focus:(ring-2 ring-yellow-400) transition"
+            placeholder="Previous name"
+            value="<%= filename %>"
+            readonly
+          />
+        </div>
+        <div>
+          <label for="new" class="text-zinc-200 font-semibold text-sm mb-2 block">New Name</label>
+          <input
+            id="new"
+            name="new"
+            type="text"
+            class="block w-full rounded-xl px-6 py-3 bg-white/10 border border-yellow-400/40 placeholder-zinc-400 text-white shadow-inner focus:outline-none focus:(ring-2 ring-yellow-400) transition"
+            placeholder="New name"
+            required
+          />
+        </div>
+        <button
+          type="submit"
+          class="mt-4 bg-gradient-to-r from-yellow-500 via-yellow-400 to-yellow-300 text-zinc-900 font-semibold py-3 rounded-xl shadow-lg hover:(from-yellow-600 to-yellow-400 scale-105) transition text-lg"
+        >
+          Update Name
+        </button>
+      </form>
+    </div>
+  </body>
+</html>
